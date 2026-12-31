@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "solution_id": "support-assistant",
+  "pack": {
+    "pack_id": "matrix-definitions-current",
+    "version": "2026.06.0",
+    "digest": "sha256:ba66509b4e2805006af031f9298a42dffcb92405bbb7a53428368456f05ec770"
+  },
+  "tools": [
+    {
+      "id": "pdf_reader",
+      "publisher": "io.example",
+      "product_id": "policy-documents",
+      "version": "1.0.0",
+      "transport": "stdio",
+      "artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "required_scopes": [
+        "policy.read"
+      ]
+    },
+    {
+      "id": "sql_query",
+      "publisher": "io.example",
+      "product_id": "ticket-summary",
+      "version": "1.0.0",
+      "transport": "stdio",
+      "artifact_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "required_scopes": [
+        "tickets.read"
+      ]
+    }
+  ],
+  "required_scopes": [
+    "policy.read",
+    "tickets.read"
+  ],
+  "data_boundary": {
+    "tenant_id": "tenant-example",
+    "classification": "synthetic",
+    "egress": "none"
+  },
+  "acceptance_cases": [
+    {
+      "id": "policy-citation",
+      "tool_id": "pdf_reader",
+      "expect": "Cite the exact policy page in the fixture."
+    },
+    {
+      "id": "ticket-summary",
+      "tool_id": "sql_query",
+      "expect": "Summarize the tenant fixture without updating or sending a ticket."
+    }
+  ],
+  "allowed_files": [
+    "src/support.py",
+    "tests/test_support.py"
+  ],
+  "rollback_owner": "support-owner",
+  "approval": {
+    "ref": "fixture:support-001",
+    "revision": "sha256:18bfec6295e870d71f3e73a8a8d6f27156be28c8610d075c358682f7a2d48cb1"
+  }
+}
