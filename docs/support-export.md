@@ -14,7 +14,7 @@ draft, rejects unresolved choices and produces the original Builder inputs
 plus a manifest and an acceptance-to-test mapping.
 
 Run `python -m pytest -q tests/test_support_brief.py`. The paired CI job
-uses the real LM-023 validator at 884bb3cf3bb82b691c457a929008521f3d0a9ee9.
+uses the real LM-023 validator at a51682d92068f40d8aafdd8500f9e6ba0bd09235.
 The example approvals and data are synthetic. Export grants no database,
 network, send, spending or execution permission. Remove the opt-in call
 to return to ordinary design export.
