@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add a deterministic support brief and review-gated export beside the existing bundle exporter.
+
 ## 0.6.2 — packaging fix + CI + service hardening (non-breaking)
 - **Fix `pip install matrix-designer`** (critical): the schema and design-packs now ship
   **inside the package** (`matrix_designer/_data`) via `package-data`, so a wheel install no
